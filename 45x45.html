@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Matching Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="winOverlay">
+    <div id="winContent">
+      <h1>You Win!</h1>
+      <p id="finalScore"></p>
+      <p id="finalTime"></p>
+    </div>
+    <canvas id="confettiCanvas"></canvas>
+  </div>
+
+<div id="popupOverlay" class="popup-overlay" onclick="hidePopup()">
+  <div class="popup-content" onclick="event.stopPropagation()">
+    <button class="popup-close" onclick="hidePopup()">✖</button>
+    <div id="popupBody"></div>
+  </div>
+</div>
+
+<div id="toolbar">
+  <button class="toolbar-button" onclick="shuffleGrid()">SHUFFLE</button>
+  <button class="toolbar-button" onclick="clearSelections()">CLEAR</button>
+  <div id="colorControls">
+    <button class="color-button" data-color="#c3e7ee" onclick="setColorMode('#c3e7ee')"></button>
+    <button class="color-button" data-color="#ff8383" onclick="setColorMode('#ff8383')"></button>
+    <button class="color-button" data-color="#a1d6b5" onclick="setColorMode('#a1d6b5')"></button>
+    <button class="color-button" data-color="#fff574" onclick="setColorMode('#fff574')"></button>
+    <button class="color-button" data-color="#a19ad3" onclick="setColorMode('#a19ad3')"></button>
+    <button class="color-button" data-color="" onclick="setColorMode(null)"></button>
+  </div>
+  <button class="toolbar-button" onclick="showPopup()">INFO</button>
+  <div id="scoreDisplay" style="font-size: 20px; margin: 10px;">
+    Score: 0
+  </div>
+  <div id="mistakesDisplay" style="font-size: 20px; margin: 10px">
+    Mistakes: 0
+  </div>
+  <div id="timer" style="font-size: 20px; margin: 10px;">
+    Time: 0.0s
+  </div>
+</div>
+
+<div id="container"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
